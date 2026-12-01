@@ -1,0 +1,13 @@
+BoutiqueCash : installation sur téléphone
+
+1. Crée un compte gratuit sur github.com
+2. Crée un nouveau dépôt public nommé : boutiquecash
+3. Clique sur « Add file » puis « Upload files » et envoie TOUT le contenu de ce dossier
+   (index.html, manifest.json, service-worker.js et le dossier icons)
+4. Va dans Settings > Pages > Source : « Deploy from a branch », branche main, dossier /root, puis Save
+5. Après 1 à 2 minutes, ton app est sur : https://TON-PSEUDO.github.io/boutiquecash/
+6. Ouvre ce lien sur ton téléphone avec Chrome (avec internet, une seule fois)
+7. Menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »)
+
+Ensuite, l'app marche sans internet. Les données restent sur le téléphone.
+Conseil : fais une sauvegarde (onglet Bilan) de temps en temps.

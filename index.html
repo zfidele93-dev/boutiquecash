@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BoutiqueCash</title>
+<style>
+:root{--bg:#0B0B0D;--card:#16161A;--line:#26262C;--gold:#D4AF37;--tx:#F5F5F5;--mut:#9A9AA0;--ok:#3DDC97;--bad:#FF5C5C;--r:20px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 220px}
+h1{font-size:22px;margin:4px 0 14px;font-weight:700;letter-spacing:-.3px}
+h1 span{color:var(--gold)}
+.in{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none}
+.in:focus{border-color:var(--gold)}
+.btn{min-height:48px;border:0;border-radius:16px;padding:0 18px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.gold{background:var(--gold);color:#111;font-weight:700;border-color:var(--gold)}
+.red{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:96px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile b{font-size:16px}
+.tile .pr{color:var(--gold);font-weight:700;font-size:18px}
+.tile small{color:var(--mut)}
+.tile.out{opacity:.4}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:10px}
+.row .gr{flex:1;min-width:0}
+.row .gr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mut{color:var(--mut);font-size:14px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(255,92,92,.14);color:var(--bad);white-space:nowrap}
+.fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--gold);color:#111;font-size:32px;border:0;box-shadow:0 8px 24px rgba(212,175,55,.3);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,13,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;width:100%;max-width:520px}
+nav button{flex:1;background:none;border:0;padding:10px 0 12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;cursor:pointer;position:relative}
+nav button.on{color:var(--gold)}
+nav button.on::after{content:"";position:absolute;top:4px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#cart{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:0 12px;z-index:4}
+#cart .box{max-width:520px;margin:auto;background:#1B1B20;border:1px solid var(--gold);border-radius:var(--r);padding:12px 14px;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.lines{max-height:84px;overflow:auto}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{min-height:36px;padding:0 10px;font-size:13px}
+.ln{display:flex;align-items:center;gap:8px;padding:4px 0}
+.ln span{flex:1}
+.q{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.tot b{font-size:26px;color:var(--gold)}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{flex:1}
+.seg .on{border-color:var(--gold);color:var(--gold)}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card b{display:block;font-size:30px;letter-spacing:-.5px;margin-top:2px}
+.card.g b{color:var(--gold)}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+h2{font-size:17px;margin:24px 0 4px}
+.two{display:flex;gap:8px;margin-top:10px}
+.two .in:first-child{flex:2}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.ov[hidden]{display:none}
+.sheet{width:100%;max-width:520px;background:#121216;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);max-height:90%;overflow:auto}
+.sheet label{display:block;margin:12px 0 6px;color:var(--mut);font-size:14px}
+.sheet .btns{display:flex;gap:10px;margin-top:18px}
+.sheet .btns .btn{flex:1}
+textarea.in{min-height:140px;resize:vertical;font-size:13px}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--gold);color:#111;padding:10px 18px;border-radius:99px;font-weight:600;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div id="v"></div></div>
+<div id="cart"></div>
+<button class="fab" id="fab" aria-label="Ajouter un produit" onclick="prodForm()" hidden>+</button>
+<nav><div id="nav"></div></nav>
+<div class="ov" id="m" hidden onclick="if(event.target===this)closeM()"><div class="sheet" id="sh"></div></div>
+<div id="toast"></div>
+<script>
+var K="boutiquecash_v1",tab="v",q="",cart={},per=1,given="",S={products:[],sales:[],expenses:[],th:5};
+function load(){try{var r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+ if(!S.seeded){S.seeded=1;[["Sucre 1 kg",800,650,24],["Huile 1 L",1500,1250,12],["Savon",250,180,40],["Riz 5 kg",4500,3900,10],["Sel",200,130,30],["Lait en poudre",500,400,20],["Allumettes",50,35,60],["Recharge 1000",1000,950,50]].forEach(function(a,i){S.products.push({id:"e"+i,n:a[0],p:a[1],b:a[2],q:a[3],ex:1})});save()}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function F(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" F"}
+function P(id){return S.products.filter(function(p){return p.id===id})[0]}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="show";setTimeout(function(){e.className=""},1800)}
+function $(s){return document.getElementById(s)}
+var IC={v:'<path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/>',s:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',b:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+var NM={v:"Vente",s:"Stock",b:"Bilan"};
+function go(t){tab=t;render()}
+function render(){
+ $("nav").innerHTML=["v","s","b"].map(function(t){return '<button class="'+(t===tab?"on":"")+'" onclick="go(\''+t+'\')"><svg viewBox="0 0 24 24">'+IC[t]+'</svg>'+NM[t]+'</button>'}).join("");
+ $("v").innerHTML=tab==="v"?vVente():tab==="s"?vStock():vBilan();
+ $("fab").hidden=tab!=="s";
+ if(tab==="v")grid();
+ cartBar();window.scrollTo(0,0)}
+/* VENTE */
+function vVente(){return '<h1>Boutique<span>Cash</span></h1><input class="in" id="qs" placeholder="Chercher un produit" value="'+esc(q)+'" oninput="q=this.value;grid()"><div class="grid" id="grid"></div>'}
+function grid(){var l=S.products.filter(function(p){return p.n.toLowerCase().indexOf(q.toLowerCase())>-1});
+ $("grid").innerHTML=l.length?l.map(function(p){return '<button class="tile'+(p.q<=0?" out":"")+'" onclick="add(\''+p.id+'\')"><b>'+esc(p.n)+'</b><span><span class="pr">'+F(p.p)+'</span><br><small>'+p.q+' en stock</small></span></button>'}).join(""):'<div class="empty" style="grid-column:1/-1">Aucun produit. Ajoute-en dans l’onglet Stock.</div>'}
+function add(id){var p=P(id),c=cart[id]||0;if(c>=p.q){toast("Stock insuffisant");return}cart[id]=c+1;cartBar()}
+function chg(id,d){var p=P(id),c=(cart[id]||0)+d;if(c>p.q){toast("Stock insuffisant");return}if(c<=0)delete cart[id];else cart[id]=c;cartBar()}
+function total(){return Object.keys(cart).reduce(function(s,i){return s+cart[i]*P(i).p},0)}
+function cartBar(){var ids=Object.keys(cart);
+ if(tab!=="v"||!ids.length){$("cart").innerHTML="";return}
+ $("cart").innerHTML='<div class="box"><div class="lines">'+ids.map(function(i){var p=P(i);return '<div class="ln"><span>'+esc(p.n)+'</span><button class="q" onclick="chg(\''+i+'\',-1)">−</button><b>'+cart[i]+'</b><button class="q" onclick="chg(\''+i+'\',1)">+</button></div>'}).join("")+'</div><div class="ln" style="margin-top:6px"><span class="mut">Somme donnée</span><input class="in" id="given" type="number" inputmode="numeric" placeholder="0" style="width:130px;padding:10px 12px" value="'+given+'" oninput="given=this.value;chTxt()"></div><div class="chips"><button class="btn" onclick="setG(total())">Exact</button>'+[1000,2000,5000,10000].map(function(v){return '<button class="btn" onclick="setG('+v+')">'+F(v)+'</button>'}).join('')+'</div><div id="rend" style="text-align:right;min-height:26px"></div><div class="tot"><b>'+F(total())+'</b><button class="btn gold" onclick="valider()">Valider la vente</button></div></div>';chTxt()}
+function setG(v){given=String(v);$("given").value=given;chTxt()}
+function chTxt(){var e=$("rend");if(!e)return;if(given===""){e.innerHTML="";return}var d=+given-total();e.innerHTML=d>=0?'À rendre : <b style="color:var(--ok);font-size:24px">'+F(d)+'</b>':'Il manque <b style="color:var(--bad);font-size:20px">'+F(-d)+'</b>'}
+function valider(){var items=Object.keys(cart).map(function(i){var p=P(i);p.q-=cart[i];return{id:i,n:p.n,q:cart[i],p:p.p,b:p.b||0}});
+ S.sales.push({t:Date.now(),items:items});cart={};q="";given="";save();toast("Vente enregistrée ✓");render()}
+/* STOCK */
+function vStock(){var ex=S.products.some(function(p){return p.ex});
+ return '<h1>Stock</h1>'+(S.products.length?S.products.map(function(p){return '<div class="row" onclick="prodForm(\''+p.id+'\')"><div class="gr"><b>'+esc(p.n)+'</b><span class="mut">Vente '+F(p.p)+(p.b?' · Achat '+F(p.b):'')+'</span></div>'+(p.q<=S.th?'<span class="pill">Stock bas</span>':'')+'<b>'+p.q+'</b><button class="btn" style="min-height:40px;padding:0 12px" onclick="event.stopPropagation();rest(\''+p.id+'\')">+ Réappro</button></div>'}).join(""):'<div class="empty">Ton stock est vide. Appuie sur + pour ajouter ton premier produit.</div>')+
+ (ex?'<div style="margin-top:20px"><button class="btn" style="width:100%" onclick="clearEx()">Vider les données d’exemple</button></div>':'')+
+ '<div class="mut" style="margin-top:18px">Seuil de stock bas : <input class="in" type="number" inputmode="numeric" style="width:80px;display:inline-block;padding:8px 10px" value="'+S.th+'" onchange="S.th=Math.max(0,+this.value||0);save();render()"></div>'}
+function openM(h){$("sh").innerHTML=h;$("m").hidden=false}
+function closeM(){$("m").hidden=true}
+function prodForm(id){var p=id?P(id):{n:"",p:"",b:"",q:""};
+ openM('<h2 style="margin-top:0">'+(id?"Modifier le produit":"Nouveau produit")+'</h2><label>Nom</label><input class="in" id="f_n" value="'+esc(p.n)+'"><label>Prix de vente (F)</label><input class="in" id="f_p" type="number" inputmode="numeric" value="'+p.p+'"><label>Quantité en stock</label><input class="in" id="f_q" type="number" inputmode="numeric" value="'+p.q+'"><label>Prix d’achat (facultatif)</label><input class="in" id="f_b" type="number" inputmode="numeric" value="'+p.b+'"><div class="btns">'+(id?'<button class="btn red" id="del" onclick="del(\''+id+'\')">Supprimer</button>':'')+'<button class="btn gold" onclick="saveP(\''+(id||"")+'\')">Enregistrer</button></div>')}
+function saveP(id){var n=$("f_n").value.trim(),pr=+$("f_p").value,qt=+$("f_q").value||0,b=+$("f_b").value||0;
+ if(!n||!(pr>0)){toast("Nom et prix de vente requis");return}
+ if(id){var p=P(id);p.n=n;p.p=pr;p.q=qt;p.b=b;delete p.ex}else S.products.unshift({id:"p"+Date.now(),n:n,p:pr,q:qt,b:b});
+ save();closeM();toast("Produit enregistré ✓");render()}
+function del(id){var d=$("del");if(!d.dataset.c){d.dataset.c=1;d.textContent="Confirmer";return}
+ S.products=S.products.filter(function(p){return p.id!==id});delete cart[id];save();closeM();toast("Produit supprimé");render()}
+function rest(id){var p=P(id);openM('<h2 style="margin-top:0">Réapprovisionner</h2><div class="mut">'+esc(p.n)+' · '+p.q+' en stock</div><label>Quantité reçue</label><input class="in" id="f_r" type="number" inputmode="numeric" autofocus><div class="btns"><button class="btn gold" onclick="doRest(\''+id+'\')">Ajouter au stock</button></div>')}
+function doRest(id){var n=+$("f_r").value;if(!(n>0)){toast("Entre une quantité");return}P(id).q+=n;save();closeM();toast("Stock mis à jour ✓");render()}
+function clearEx(){S.products=S.products.filter(function(p){return !p.ex});cart={};save();toast("Données d’exemple supprimées");render()}
+/* BILAN */
+function vBilan(){var st=new Date();st.setHours(0,0,0,0);st=+st-(per-1)*864e5;
+ var sv=S.sales.filter(function(s){return s.t>=st}),ex=S.expenses.filter(function(e){return e.t>=st}),rev=0,cost=0,cnt={};
+ sv.forEach(function(s){s.items.forEach(function(i){rev+=i.q*i.p;cost+=i.q*i.b;cnt[i.n]=(cnt[i.n]||0)+i.q})});
+ var dep=ex.reduce(function(s,e){return s+e.a},0),pf=rev-cost-dep;
+ var top=Object.keys(cnt).map(function(n){return[n,cnt[n]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5),mx=top.length?top[0][1]:1;
+ return '<h1>Bilan</h1><div class="seg">'+[[1,"Jour"],[7,"Semaine"],[30,"Mois"]].map(function(x){return '<button class="btn'+(per===x[0]?" on":"")+'" onclick="per='+x[0]+';render()">'+x[1]+'</button>'}).join("")+'</div>'+
+ '<div class="cards"><div class="card"><span class="mut">Ventes</span><b>'+F(rev)+'</b></div><div class="card"><span class="mut">Dépenses</span><b>'+F(dep)+'</b></div><div class="card g"><span class="mut">Bénéfice estimé</span><b style="'+(pf<0?"color:var(--bad)":"")+'">'+F(pf)+'</b></div></div>'+
+ '<h2>Produits les plus vendus</h2>'+(top.length?top.map(function(t){return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>'+esc(t[0])+'</span><b>'+t[1]+'</b></div><div class="bar"><i style="width:'+Math.round(t[1]/mx*100)+'%"></i></div></div>'}).join(""):'<div class="mut" style="margin-top:8px">Aucune vente sur cette période.</div>')+
+ '<h2>Ajouter une dépense</h2><div class="two"><input class="in" id="e_l" placeholder="Ex. transport"><input class="in" id="e_a" type="number" inputmode="numeric" placeholder="Montant"></div><button class="btn gold" style="width:100%;margin-top:10px" onclick="addExp()">Ajouter la dépense</button>'+
+ '<h2>Sauvegarde</h2><div class="two"><button class="btn" style="flex:1" onclick="exportD()">Sauvegarder</button><button class="btn" style="flex:1" onclick="importD()">Restaurer</button></div>'}
+function addExp(){var l=$("e_l").value.trim(),a=+$("e_a").value;if(!l||!(a>0)){toast("Libellé et montant requis");return}S.expenses.push({t:Date.now(),l:l,a:a});save();toast("Dépense ajoutée ✓");render()}
+function exportD(){openM('<h2 style="margin-top:0">Sauvegarde</h2><div class="mut">Copie ce texte et garde-le (WhatsApp, notes…).</div><textarea class="in" id="j" readonly style="margin-top:12px">'+esc(JSON.stringify(S))+'</textarea><div class="btns"><button class="btn gold" onclick="cp()">Copier</button></div>')}
+function cp(){var t=$("j");t.select();try{document.execCommand("copy");toast("Copié ✓")}catch(e){toast("Sélectionne et copie le texte")}}
+function importD(){openM('<h2 style="margin-top:0">Restaurer</h2><div class="mut">Colle ici ta sauvegarde. Elle remplacera les données actuelles.</div><textarea class="in" id="j" style="margin-top:12px"></textarea><div class="btns"><button class="btn gold" onclick="doImp()">Restaurer</button></div>')}
+function doImp(){try{var d=JSON.parse($("j").value);if(!d.products||!d.sales)throw 0;S=d;save();closeM();toast("Données restaurées ✓");render()}catch(e){toast("Sauvegarde invalide")}}
+load();render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
+</script>
+</body>
+</html>
